@@ -20,15 +20,15 @@ const snapshot = committed
   ? files(git(['ls-tree', '-r', '--name-only', '-z', revision]))
   : eligible
 const required = new Set([
-  '.gitignore', '.gitattributes', '.editorconfig', 'README.md', 'GIT_GUIDE.md',
+  '.gitignore', '.gitattributes', '.editorconfig', 'README.md', 'docs/git-guide.md',
   'pom.xml', 'backend/pom.xml', 'backend/mvnw', 'backend/mvnw.cmd',
   'backend/.mvn/wrapper/maven-wrapper.properties', 'backend/.env.example',
-  'backend/README.md', 'backend/sql/README.md', 'backend/sql/schema-mysql.sql',
+  'backend/README.md', 'docs/database.md', 'backend/src/main/resources/schema-mysql.sql',
   'frontend/index.html', 'frontend/package.json', 'frontend/package-lock.json',
   'frontend/vite.config.js', 'frontend/.prettierrc.json', 'frontend/README.md',
-  'frontend/img/originals/photography/portal-landscape.jpg', '.run/Spring Boot Backend.run.xml',
+  'assets/source/photography/portal-landscape.jpg', 'assets/asset-manifest.json', '.run/Spring Boot Backend.run.xml',
   'scripts/check-git-files.mjs', '.githooks/pre-push', '.github/workflows/check-project.yml',
-  'ADMIN_GUIDE.md', 'REVIEW_REPORT.md', 'scripts/package-production.mjs',
+  'docs/admin-guide.md', 'docs/project-structure.md', 'scripts/package-production.mjs',
   'scripts/preview-production.mjs', 'scripts/clean-generated.ps1',
   '.github/workflows/deploy-pages.yml',
 ])
@@ -44,7 +44,7 @@ function requireDirectory(directory) {
     else required.add(path)
   }
 }
-for (const directory of ['frontend/src', 'frontend/scripts', 'backend/src', 'backend/sql', 'deploy']) requireDirectory(directory)
+for (const directory of ['frontend/src', 'frontend/scripts', 'frontend/img', 'backend/src', 'deploy', 'docs', 'assets', 'scripts']) requireDirectory(directory)
 if (existsSync(resolve(root, 'frontend/public'))) requireDirectory('frontend/public')
 const problems = []
 const present = new Set(snapshot)

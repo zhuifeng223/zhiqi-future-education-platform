@@ -46,7 +46,7 @@ export const nav = [
     path: '/courses',
     children: [{ label: '课程资源', path: '/courses' }],
   },
-  { label: '教师培养中心', path: '/teacher-growth' },
+  { label: '教室成长中心', path: '/teacher-growth' },
   {
     label: '赛事',
     path: '/competitions',
@@ -159,8 +159,17 @@ export const infoPages = {
         },
       ]),
   ),
+  '/training': {
+    title: '培训',
+    kicker: 'TRAINING',
+    description: '了解面向学习者与教育工作者的课程培训和成长支持。',
+    body: '浏览课程资源、教师研修与机构合作信息，按需了解相关服务。',
+    action: '浏览课程',
+    target: '/courses',
+    icon: GraduationCap,
+  },
   '/teacher-growth': {
-    title: '教师培养中心',
+    title: '教室成长中心',
     kicker: 'TEACHER DEVELOPMENT',
     description: '面向教师的课程与教学支持入口。',
     body: '教师培训和教学资料正在整理。你可以先浏览现有课程资源。',

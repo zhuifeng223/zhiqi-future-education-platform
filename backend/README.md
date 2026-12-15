@@ -81,7 +81,7 @@ PUBLIC_ORIGIN=http://localhost:5173
 
 上述连接参数用于本机开发。远程数据库按服务端证书配置 TLS，例如 sslMode=VERIFY_IDENTITY，并配置受信任证书；生产选择 prod,mysql、HTTPS，并可用 SMS_MODE=disabled 关闭注册。可在 DATABASE_URL 中修改主机、端口、数据库名称。
 
-数据库和连接用户必须先创建，应用只自动建表。H2 中的账号和数据不会自动迁移到 MySQL；新库的管理员由初始化服务创建。导出的表结构为 [`sql/schema-mysql.sql`](sql/schema-mysql.sql)，与运行时的 src/main/resources/schema-mysql.sql 一致。已有 .env 的 profile 或 DATABASE_URL 不匹配时，优先核对启动日志显示的 profile 与数据库连接错误。
+数据库和连接用户必须先创建，应用只自动建表。H2 中的账号和数据不会自动迁移到 MySQL；新库的管理员由初始化服务创建。MySQL 表结构统一维护在 [`src/main/resources/schema-mysql.sql`](src/main/resources/schema-mysql.sql)。已有 .env 的 profile 或 DATABASE_URL 不匹配时，优先核对启动日志显示的 profile 与数据库连接错误。
 
 ## 手机号注册与真实短信
 
@@ -178,7 +178,7 @@ SMS_WEBHOOK_URL 是你自己的短信适配服务 URL；它接收下文的 phone
 
 ## 接口
 
-建表 SQL：[`src/main/resources/schema.sql`](src/main/resources/schema.sql) 和 [`sql/schema-mysql.sql`](sql/schema-mysql.sql)，表说明见 [`sql/README.md`](sql/README.md)。默认执行 schema.sql，mysql profile 执行 schema-mysql.sql；两种脚本各自与运行时副本一致。
+建表 SQL：[`src/main/resources/schema.sql`](src/main/resources/schema.sql) 和 [`src/main/resources/schema-mysql.sql`](src/main/resources/schema-mysql.sql)，表说明见 [数据库说明](../docs/database.md)。默认执行 schema.sql，mysql profile 执行 schema-mysql.sql；每种数据库仅维护一份完整脚本。
 
 所有请求与响应使用 JSON，字符串、布尔及数字字段不接受隐式类型转换。密码至少 8 个字符且 UTF-8 编码不超过 72 字节；中文和表情按字节计算。错误响应为 `{ "message": "说明" }`。登录后使用 HttpOnly、SameSite=Lax 的 `zhiqi_session` Cookie，有效期 7 天；前端不存储身份令牌。状态：400 参数错误，401 未登录，403 无权限，409 重复/名额冲突，429 频率限制。
 
@@ -237,7 +237,7 @@ MySQL 适配已使用独立的 MySQL 8.0.43 实例及专用应用用户执行 13
 
 ## 内容与运营接口
 
-操作流程、人工退款语义、素材备份及 AI 网关协议见 [后台使用指南](../ADMIN_GUIDE.md)。后台首次可导入 43 条草稿，导入不会发布或覆盖已有内容。
+操作流程、人工退款语义、素材备份及 AI 网关协议见 [后台使用指南](../docs/admin-guide.md)。后台首次可导入 43 条草稿，导入不会发布或覆盖已有内容。
 
 | 路径前缀 | 用途 |
 | --- | --- |

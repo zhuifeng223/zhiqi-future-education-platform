@@ -1,7 +1,27 @@
 [
   {
+    "source": "portal/course-center.png",
+    "original": "assets/source/portal/course-center.png",
+    "web": "banners/course-center.webp",
+    "crop": null,
+    "size": [
+      1920,
+      658
+    ]
+  },
+  {
+    "source": "portal/training-center.png",
+    "original": "assets/source/portal/training-center.png",
+    "web": "banners/training-center.webp",
+    "crop": null,
+    "size": [
+      1920,
+      660
+    ]
+  },
+  {
     "source": "1轮播图/d4ca41b020ec791b3fe69a6a199a34ee.jpg",
-    "original": "originals/home/banners/imagination.jpg",
+    "original": "assets/source/home/banners/imagination.jpg",
     "web": "banners/imagination.webp",
     "crop": null,
     "size": [
@@ -11,7 +31,7 @@
   },
   {
     "source": "2资讯/e7800fea406c2834c7b3c72f101fbaeb.jpg",
-    "original": "originals/home/news/hot-topics.jpg",
+    "original": "assets/source/home/news/hot-topics.jpg",
     "web": "news/hot-topics.webp",
     "crop": [
       16,
@@ -26,7 +46,7 @@
   },
   {
     "source": "3课程服务/图一_画板 1.png",
-    "original": "originals/home/courses/artificial-intelligence.png",
+    "original": "assets/source/home/courses/artificial-intelligence.png",
     "web": "courses/artificial-intelligence.webp",
     "crop": [
       603,
@@ -41,7 +61,7 @@
   },
   {
     "source": "3课程服务/图二_画板 1.png",
-    "original": "originals/home/courses/creative-programming.png",
+    "original": "assets/source/home/courses/creative-programming.png",
     "web": "courses/creative-programming.webp",
     "crop": [
       765,
@@ -56,7 +76,7 @@
   },
   {
     "source": "3课程服务/图三_画板 1.png",
-    "original": "originals/home/courses/robotics.png",
+    "original": "assets/source/home/courses/robotics.png",
     "web": "courses/robotics.webp",
     "crop": [
       311,
@@ -71,7 +91,7 @@
   },
   {
     "source": "3课程服务/图四_画板 1.png",
-    "original": "originals/home/courses/creative-design.png",
+    "original": "assets/source/home/courses/creative-design.png",
     "web": "courses/creative-design.webp",
     "crop": [
       723,
@@ -86,7 +106,7 @@
   },
   {
     "source": "3课程服务/图五_画板 1.png",
-    "original": "originals/home/courses/open-classes.png",
+    "original": "assets/source/home/courses/open-classes.png",
     "web": "courses/open-classes.webp",
     "crop": [
       690,
@@ -101,7 +121,7 @@
   },
   {
     "source": "4产品服务/1_画板 1.png",
-    "original": "originals/home/products/debugging.png",
+    "original": "assets/source/home/products/debugging.png",
     "web": "products/debugging.webp",
     "crop": [
       308,
@@ -116,7 +136,7 @@
   },
   {
     "source": "4产品服务/2_画板 1.png",
-    "original": "originals/home/products/key-concepts.png",
+    "original": "assets/source/home/products/key-concepts.png",
     "web": "products/key-concepts.webp",
     "crop": [
       187,
@@ -131,7 +151,7 @@
   },
   {
     "source": "4产品服务/3_画板 1.png",
-    "original": "originals/home/products/project-walkthrough.png",
+    "original": "assets/source/home/products/project-walkthrough.png",
     "web": "products/project-walkthrough.webp",
     "crop": [
       308,
@@ -146,7 +166,7 @@
   },
   {
     "source": "4产品服务/4_画板 1.png",
-    "original": "originals/home/products/code-optimization.png",
+    "original": "assets/source/home/products/code-optimization.png",
     "web": "products/code-optimization.webp",
     "crop": [
       88,
@@ -161,7 +181,7 @@
   },
   {
     "source": "5赛事中心/1_画板 1.png",
-    "original": "originals/home/competitions/growth-support.png",
+    "original": "assets/source/home/competitions/growth-support.png",
     "web": "competitions/growth-support.webp",
     "crop": [
       142,
@@ -176,7 +196,7 @@
   },
   {
     "source": "5赛事中心/2_画板 1.png",
-    "original": "originals/home/competitions/services.png",
+    "original": "assets/source/home/competitions/services.png",
     "web": "competitions/services.webp",
     "crop": [
       192,
@@ -191,7 +211,7 @@
   },
   {
     "source": "5赛事中心/3_画板 1.png",
-    "original": "originals/home/competitions/talents.png",
+    "original": "assets/source/home/competitions/talents.png",
     "web": "competitions/talents.webp",
     "crop": [
       210,
@@ -206,7 +226,7 @@
   },
   {
     "source": "5赛事中心/4_画板 1.png",
-    "original": "originals/home/competitions/planning.png",
+    "original": "assets/source/home/competitions/planning.png",
     "web": "competitions/planning.webp",
     "crop": [
       296,
@@ -221,7 +241,7 @@
   },
   {
     "source": "5赛事中心/5_画板 1.png",
-    "original": "originals/home/competitions/exams.png",
+    "original": "assets/source/home/competitions/exams.png",
     "web": "competitions/exams.webp",
     "crop": [
       124,
@@ -236,7 +256,7 @@
   },
   {
     "source": "6教师培养/706b96dd97d56c00f5ab92919b935515.png",
-    "original": "originals/home/teachers/policy-study.png",
+    "original": "assets/source/home/teachers/policy-study.png",
     "web": "teachers/policy-study.webp",
     "crop": [
       788,
@@ -251,7 +271,7 @@
   },
   {
     "source": "6教师培养/82191202831e002ec4df8442056c6896.png",
-    "original": "originals/home/teachers/course-teaching.png",
+    "original": "assets/source/home/teachers/course-teaching.png",
     "web": "teachers/course-teaching.webp",
     "crop": [
       539,
@@ -266,7 +286,7 @@
   },
   {
     "source": "6教师培养/61c7ac19fb5a182921bdfeb9f1b85139.png",
-    "original": "originals/home/teachers/virtual-research.png",
+    "original": "assets/source/home/teachers/virtual-research.png",
     "web": "teachers/virtual-research.webp",
     "crop": [
       317,
@@ -281,7 +301,7 @@
   },
   {
     "source": "6教师培养/f5bbc0974c05437107e34c2aef345e84.png",
-    "original": "originals/home/teachers/teacher-certification.png",
+    "original": "assets/source/home/teachers/teacher-certification.png",
     "web": "teachers/teacher-certification.webp",
     "crop": [
       522,
@@ -296,7 +316,7 @@
   },
   {
     "source": "logo/aa1010c4cb4d0abf3c91cdacf0b3454f.png",
-    "original": "originals/home/brand/huichuang-logo.png",
+    "original": "assets/source/home/brand/huichuang-logo.png",
     "web": "brand/huichuang-logo.webp",
     "crop": [
       310,

@@ -260,7 +260,7 @@ onMounted(load)
             <option value="courses">课程服务中心</option>
             <option value="products">产品服务中心</option>
             <option value="competitions">赛事中心</option>
-            <option value="teachers">教师培养中心</option>
+            <option value="teachers">教室成长中心</option>
             <option value="study-tours">研学中心</option>
           </select></label
         ><label class="admin-checkbox"

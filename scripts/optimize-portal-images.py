@@ -2,12 +2,13 @@
 from pathlib import Path
 from PIL import Image, ImageOps
 
-IMAGES = Path(__file__).resolve().parent.parent / 'frontend' / 'img'
+ROOT = Path(__file__).resolve().parent.parent
+IMAGES = ROOT / 'frontend' / 'img'
 NAMES = ['pink-blossoms', 'spring-branches', 'night-bookshop', 'portal-landscape']
 
 if __name__ == '__main__':
     for name in NAMES:
-        source = IMAGES / 'originals' / 'photography' / f'{name}.jpg'
+        source = ROOT / 'assets' / 'source' / 'photography' / f'{name}.jpg'
         output = IMAGES / 'banners' / 'archive' / f'{name}.webp'
         output.parent.mkdir(parents=True, exist_ok=True)
         with Image.open(source) as original:

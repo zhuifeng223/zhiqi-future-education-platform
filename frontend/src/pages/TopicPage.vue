@@ -6,7 +6,50 @@ import { homeSections } from '../data/homeSections'
 import { topicContent } from '../data/topicContent'
 import { featuredCourses } from '../data'
 import { useCourses } from '../composables/useCourses'
+import { platform } from '../stores/platform'
+import {
+  courseArtwork,
+  competitionArtwork,
+  productResources,
+  teacherArtwork,
+  studyArtwork,
+  banner,
+  courseCenterBanner,
+} from '../data/homeAssets'
 const { openCourse } = useCourses()
+const topicArtwork = {
+  ...competitionArtwork,
+  ...teacherArtwork,
+  ...studyArtwork,
+  '/course-services/online': courseArtwork[0],
+  '/course-services/open-classes': courseArtwork[4],
+  '/products/tools': productResources[2].image,
+  '/products/resources': productResources[0].image,
+}
+const topicBanner = computed(() =>
+  section.value?.id === 'courses' || section.value?.id === 'competitions'
+    ? courseCenterBanner
+    : banner,
+)
+const sectionItems = computed(() => {
+  if (section.value?.id !== 'competitions')
+    return section.value.items.map((item) => ({ ...item, artwork: topicArtwork[item.path] }))
+  const order = ['services', 'talents', 'planning', 'exams']
+  return [
+    {
+      key: 'competitions-overview',
+      path: '/competitions/services',
+      title: '赛事与成长支持',
+      description: '按需查找赛事服务、成长规划、科技特长及考试信息。',
+      artwork: competitionArtwork['/competitions'],
+    },
+    ...[...section.value.items]
+      .sort(
+        (a, b) => order.indexOf(a.path.split('/').at(-1)) - order.indexOf(b.path.split('/').at(-1)),
+      )
+      .map((item) => ({ ...item, artwork: topicArtwork[item.path] })),
+  ]
+})
 const route = useRoute()
 const section = computed(() =>
   homeSections.find(
@@ -15,19 +58,44 @@ const section = computed(() =>
   ),
 )
 const topic = computed(() => section.value.items.find((item) => item.path === route.path))
+const pageContent = computed(() => platform.pages.find((item) => item.path === route.path))
+const sectionTitle = computed(() =>
+  section.value.id === 'teachers'
+    ? '教室成长中心'
+    : pageContent.value?.title || section.value.title,
+)
+const topicTitle = computed(
+  () => pageContent.value?.title || topic.value?.title || sectionTitle.value,
+)
+const topicDescription = computed(
+  () => pageContent.value?.summary || topic.value?.description || section.value.description,
+)
+const topicCover = computed(() => pageContent.value?.cover || topicArtwork[route.path])
+const bodyCopy = computed(() => {
+  const body = pageContent.value?.body?.trim()
+  return body && body !== pageContent.value?.summary?.trim() ? body : ''
+})
 const content = computed(() => topicContent[route.path])
 </script>
 
 <template>
   <div class="container topic-page">
+    <div
+      v-if="['courses', 'teachers', 'competitions', 'study-tours'].includes(section.id) && !topic"
+      class="topic-hero"
+    >
+      <img :src="topicBanner" alt="慧创教育课程与科技学习场景" />
+    </div>
     <header class="topic-heading">
-      <h1>{{ topic?.title || section.title }}</h1>
-      <p>{{ topic?.description || section.description }}</p>
+      <h1>{{ topicTitle }}</h1>
+      <p>{{ topicDescription }}</p>
+      <p v-if="bodyCopy" class="topic-published-copy">{{ bodyCopy }}</p>
     </header>
     <section v-if="topic" class="topic-detail">
-      <component :is="topic.icon" :size="48" :stroke-width="1.25" />
+      <img v-if="topicCover" class="topic-cover" :src="topicCover" :alt="topicTitle" />
+      <component v-else :is="topic.icon" :size="48" :stroke-width="1.25" />
       <h2>栏目介绍</h2>
-      <p>{{ content.overview }}</p>
+      <p>{{ bodyCopy || content.overview }}</p>
       <div class="topic-guides">
         <section v-for="block in content.blocks" :key="block.title">
           <h3>{{ block.title }}</h3>
@@ -74,14 +142,19 @@ const content = computed(() => topicContent[route.path])
         </div>
       </section>
     </section>
-    <section v-else class="topic-list" :aria-label="section.title + '栏目'">
+    <section
+      v-else
+      :class="['topic-list', `topic-list-${section.id}`]"
+      :aria-label="sectionTitle + '栏目'"
+    >
       <RouterLink
-        v-for="item in section.items"
-        :key="item.path"
+        v-for="item in sectionItems"
+        :key="item.key || item.path"
         :to="item.path"
         class="topic-list-item"
       >
-        <component :is="item.icon" :size="32" :stroke-width="1.5" />
+        <img v-if="item.artwork" :src="item.artwork" :alt="item.title" loading="lazy" />
+        <component v-else :is="item.icon" :size="32" :stroke-width="1.5" />
         <div>
           <h2>{{ item.title }}</h2>
           <p>{{ item.description }}</p>
@@ -90,7 +163,7 @@ const content = computed(() => topicContent[route.path])
       </RouterLink>
     </section>
     <RouterLink v-if="topic" class="topic-back" :to="section.path"
-      >查看{{ section.title }}全部栏目 <ArrowRight :size="15"
+      >查看{{ sectionTitle }}全部栏目 <ArrowRight :size="15"
     /></RouterLink>
   </div>
 </template>
@@ -223,6 +296,61 @@ const content = computed(() => topicContent[route.path])
   padding: 28px;
   color: #2875bd;
 }
+.topic-list-item > img {
+  display: block;
+  flex: none;
+  width: 112px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.topic-hero {
+  width: 100%;
+  aspect-ratio: 2.92;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8f4ff;
+}
+.topic-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.topic-list-competitions {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.topic-list-competitions .topic-list-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 12px;
+  min-height: 300px;
+  padding: 18px;
+  background: #f0f4ff;
+}
+.topic-list-competitions .topic-list-item:nth-child(5n + 2) {
+  background: #e8f7fc;
+}
+.topic-list-competitions .topic-list-item:nth-child(5n + 3) {
+  background: #f0edff;
+}
+.topic-list-competitions .topic-list-item:nth-child(5n + 4) {
+  background: #fff2cc;
+}
+.topic-list-competitions .topic-list-item:nth-child(5n + 5) {
+  background: #e8f6ff;
+}
+.topic-list-competitions .topic-list-item > img {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 148px;
+  object-fit: contain;
+}
+.topic-list-competitions .topic-list-item > svg:last-child {
+  align-self: center;
+}
 .topic-list-item h2 {
   font-size: 18px;
   font-weight: 600;
@@ -283,6 +411,11 @@ const content = computed(() => topicContent[route.path])
   color: #687d96;
   font-size: 13px;
 }
+@media (max-width: 1100px) {
+  .topic-list-competitions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 700px) {
   .topic-guides,
   .topic-course-grid {
@@ -293,7 +426,14 @@ const content = computed(() => topicContent[route.path])
   }
   .topic-detail,
   .topic-list-item {
-    padding: 24px;
+    padding: 18px;
+  }
+  .topic-list-item > img {
+    width: 84px;
+    height: 72px;
+  }
+  .topic-hero {
+    aspect-ratio: 1.7;
   }
   .topic-heading h1 {
     font-size: 26px;

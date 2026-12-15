@@ -5,20 +5,20 @@
 ## 应提交的文件
 
 - 前端 `src/`、可选 `public/`、入口 HTML、Vite 配置、格式配置及实际使用的图片。
-- 后端 `src/main/`、`src/test/`、`sql/`、`pom.xml`、Maven Wrapper 脚本和 `.mvn/wrapper/`。
+- 后端 `src/main/`、`src/test/`、运行时 SQL、`pom.xml`、Maven Wrapper 脚本和 `.mvn/wrapper/`。
 - `package.json` 与 `package-lock.json` 必须同时保留，以支持 `npm ci`。
 - `backend/.env.example` 使用占位配置；真实 `backend/.env` 留在本机。
-- 根目录 Maven 配置、README、Git 配置、校验脚本和 `.run/` 共享运行配置。
+- 根目录 Maven 配置、README、`docs/` 文档、`assets/` 设计源文件、Git 配置、校验脚本和 `.run/` 共享运行配置。
 
 不要为了减少提交数量而忽略 `src/`、SQL、依赖锁文件、图片或 Maven Wrapper。数据库建表 SQL 是源码，需要提交；数据库中的实际账号数据不提交。
 
 ## 不提交但可保留在本机的文件
 
-`node_modules/`、`dist/`、`target/`、Vite 缓存、IDE 私有设置、`artifacts/` 截图与临时检查输出、日志、数据库文件、真实 `.env` 与密钥。运行依赖和数据库并非垃圾，本次清理保留它们。需要发布 JAR 时通过单独的发布产物流程，不提交到源码仓库。
+`node_modules/`、`dist/`、`target/`、Vite 缓存、IDE 私有设置、`artifacts/` 截图与临时检查输出、日志、数据库文件、真实 `.env` 与密钥。依赖可通过 `npm ci` 恢复；数据库及上传素材必须保留并独立备份。需要发布 JAR 时通过单独的发布产物流程，不提交到源码仓库。
 
 ## 本机提交与推送
 
-本机已设置 `git config --local core.hooksPath .githooks`。`git push` 会先检查实际推送的提交，有遗漏或无关文件就拒绝推送。钩子需要 Git 和 Node.js。在 Linux/macOS 上需保证 `.githooks/pre-push` 可执行（`chmod +x .githooks/pre-push`）；以下提交步骤会保存钩子和 Maven Wrapper 的可执行位。此设置属于本机 Git 配置，不随克隆传递；新机器克隆后在项目根目录执行：
+可设置 `git config --local core.hooksPath .githooks` 启用共享检查。`git push` 会先检查实际推送的提交，有遗漏或无关文件就拒绝推送。钩子需要 Git 和 Node.js。在 Linux/macOS 上需保证 `.githooks/pre-push` 可执行（`chmod +x .githooks/pre-push`）；以下提交步骤会保存钩子和 Maven Wrapper 的可执行位。此设置属于本机 Git 配置，不随克隆传递；新机器克隆后在项目根目录执行：
 
 ```powershell
 git config --local core.hooksPath .githooks
@@ -32,7 +32,7 @@ git add -A
 git add --chmod=+x .githooks/pre-push backend/mvnw
 git diff --cached --stat
 git diff --cached --name-status
-git commit -m "整理前后端结构与首页交互"
+git commit -m "整理项目结构与部署资料"
 node scripts/check-git-files.mjs --committed
 git push origin main
 ```

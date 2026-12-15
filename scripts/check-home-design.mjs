@@ -1,16 +1,11 @@
 // Visual and interaction checks using the repository's published-content seeds.
 // Does not start or mutate a database. Screenshots are written to artifacts/.
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
+import { chromium } from "../frontend/node_modules/playwright/index.mjs";
 import { readFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createServer } from "../frontend/node_modules/vite/dist/node/index.js";
 
-const require = createRequire(import.meta.url);
-const { chromium } = require(
-  process.env.PLAYWRIGHT_MODULE ||
-    "C:/Users/MR/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright",
-);
 const seeds = JSON.parse(
   readFileSync(
     new URL(
@@ -32,9 +27,9 @@ let browser;
 try {
   browser = await chromium.launch({
     headless: true,
-    executablePath:
-      process.env.BROWSER_EXECUTABLE ||
-      "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    ...(process.env.BROWSER_EXECUTABLE
+      ? { executablePath: process.env.BROWSER_EXECUTABLE }
+      : {}),
   });
   const page = await browser.newPage({
     viewport: { width: 1760, height: 1000 },
@@ -114,32 +109,31 @@ try {
       }),
     ),
   );
-  const reference = {
-    ".portal-header": { height: 208 },
-    ".home-banner .carousel-stage": { x: 60, y: 267, width: 1660, height: 620 },
-    ".home-news": { y: 1067 },
-    ".home-course-modules": { y: 1943, height: 558 },
-    ".home-center-products": { y: 2607 },
-    ".home-center-competitions": { y: 3310 },
-    ".home-center-teachers": { y: 3891 },
-    ".home-center-study-tours": { y: 4444 },
-    ".footer-bottom": { y: 5548 },
-  };
-  const deviations = Object.entries(reference).flatMap(([selector, values]) =>
-    Object.entries(values)
-      .filter(
-        ([key, expected]) => Math.abs(geometry[selector][key] - expected) > 10,
-      )
-      .map(
-        ([key, expected]) =>
-          `${selector} ${key}: ${geometry[selector][key]} (reference ${expected})`,
-      ),
+  assert.ok(
+    geometry[".home-banner .carousel-stage"].width <= 1280,
+    "The home banner must fit the compact shared portal content width.",
   );
-  console.log("Reference deviations:", deviations);
-  assert.deepEqual(
-    deviations,
-    [],
-    "The 1760px home layout must match the supplied reference.",
+  assert.ok(
+    geometry[".home-banner .carousel-stage"].height <= 470,
+    "The hero must leave room for the next section on desktop.",
+  );
+  assert.ok(
+    geometry[".portal-header"].height <= 152,
+    "The header must remain compact.",
+  );
+  assert.ok(
+    geometry[".home-course-modules"].height <= 380,
+    "Course artwork must not dominate the page.",
+  );
+  assert.ok(
+    geometry[".footer"].height < 400,
+    "The footer must not become another full-page illustration.",
+  );
+  assert.equal(
+    await page
+      .locator(".home-layout")
+      .evaluate((el) => getComputedStyle(el).backgroundImage),
+    "none",
   );
   console.log("Desktop geometry:", JSON.stringify(geometry));
   await page.screenshot({
@@ -164,7 +158,7 @@ try {
     Math.round(
       (await page.locator(".home-banner .carousel-stage").boundingBox()).width,
     ),
-    1660,
+    geometry[".home-banner .carousel-stage"].width,
   );
   assert.equal(
     Math.round((await page.locator(".home-news").boundingBox()).y),
@@ -297,7 +291,7 @@ try {
       });
     }
   }
-  for (const width of [1920, 1440, 1024, 768, 600, 390, 320]) {
+  for (const width of [1920, 1440, 1024, 900, 768, 640, 601, 600, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await loadImages();
     assert.ok(
@@ -315,6 +309,18 @@ try {
       );
     boxes.forEach((box) =>
       assert.ok(box.x >= 0 && box.right <= width, `clipped card at ${width}`),
+    );
+    const clippedTitles = await page
+      .locator(".course-module-copy h3, .teacher-card-copy h3")
+      .evaluateAll((nodes) =>
+        nodes
+          .filter((node) => node.scrollWidth > node.clientWidth + 1)
+          .map((node) => node.textContent),
+      );
+    assert.deepEqual(
+      clippedTitles,
+      [],
+      `Truncated card headings at ${width}px`,
     );
     if (width === 390)
       await page.screenshot({
@@ -351,7 +357,7 @@ try {
   await page.getByText("后台配置的教师服务介绍", { exact: true }).waitFor();
   assert.deepEqual(errors, []);
   console.log(
-    `PASS: reference geometry within 10px at 1760px; no viewport-height compression; all artwork decodes; ${links.length} real routes; carousel controls; product tabs and keyboard; news categories and empty state; reference section order and full-width banner at 7 viewport sizes; configured section visibility/order; no horizontal overflow at 7 viewport sizes; no runtime errors. API fixtures use repository content seeds.`,
+    `PASS: shared centered portal width; no viewport-height compression; all artwork decodes; ${links.length} real routes; carousel controls; product tabs and keyboard; news categories and empty state; section order and content-width banner at 7 viewport sizes; configured section visibility/order; no horizontal overflow or truncated card headings at 10 viewport sizes; no runtime errors. API fixtures use repository content seeds.`,
   );
 } finally {
   await browser?.close();

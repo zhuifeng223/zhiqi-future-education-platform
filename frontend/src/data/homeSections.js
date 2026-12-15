@@ -134,7 +134,7 @@ export const homeSections = [
   },
   {
     id: 'teachers',
-    title: '教师培养中心',
+    title: '教室成长中心',
     description: '围绕政策、教学与交流，支持教师专业成长。',
     path: '/teacher-growth',
     items: [
