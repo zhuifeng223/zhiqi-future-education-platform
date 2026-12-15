@@ -1,15 +1,10 @@
 // Read-only UI fixtures: no database changes or real SMS requests.
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
+import { chromium } from "../frontend/node_modules/playwright/index.mjs";
 import { readFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createServer } from "../frontend/node_modules/vite/dist/node/index.js";
 
-const require = createRequire(import.meta.url);
-const { chromium } = require(
-  process.env.PLAYWRIGHT_MODULE ||
-    "C:/Users/MR/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright",
-);
 const root = fileURLToPath(new URL("../frontend/", import.meta.url));
 const artifacts = fileURLToPath(
   new URL("../artifacts/portal-layout/", import.meta.url),
@@ -60,9 +55,9 @@ let browser;
 try {
   browser = await chromium.launch({
     headless: true,
-    executablePath:
-      process.env.BROWSER_EXECUTABLE ||
-      "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    ...(process.env.BROWSER_EXECUTABLE
+      ? { executablePath: process.env.BROWSER_EXECUTABLE }
+      : {}),
   });
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1000 },
@@ -132,6 +127,8 @@ try {
       .locator(path === "/login" ? ".auth-form" : "main h1")
       .first()
       .waitFor();
+    if (path !== "/" && path !== "/login")
+      await page.locator('nav[aria-label="当前位置"]').waitFor();
   }
   async function checkBounds(label) {
     const violations = await page.evaluate(() => {
@@ -150,8 +147,47 @@ try {
     });
     assert.deepEqual(violations, [], label);
   }
-  for (const width of [1440, 1024, 768, 390, 320]) {
+  async function frameGeometry() {
+    return page.evaluate(() => {
+      const measure = (selector) => {
+        const node = document.querySelector(selector);
+        const box = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return {
+          x: Math.round(box.x * 100) / 100,
+          width: Math.round(box.width * 100) / 100,
+          height: Math.round(box.height * 100) / 100,
+          fontSize: style.fontSize,
+          padding: style.padding,
+          gap: style.gap,
+        };
+      };
+      return {
+        header: measure(".header-inner"),
+        logo: measure(".portal-custom-logo"),
+        navigation: measure(".portal-nav-list"),
+        links: [...document.querySelectorAll(".portal-nav-link")].map(
+          (node) => {
+            const box = node.getBoundingClientRect();
+            return {
+              width: Math.round(box.width * 100) / 100,
+              height: Math.round(box.height * 100) / 100,
+              fontSize: getComputedStyle(node).fontSize,
+            };
+          },
+        ),
+        contentWidth: Math.round(
+          document
+            .querySelector(".education-home .home-intro, .portal-breadcrumb")
+            .getBoundingClientRect().width,
+        ),
+      };
+    });
+  }
+  for (const width of [1920, 1440, 1280, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
+    await visit("/");
+    const homeFrame = await frameGeometry();
     for (const path of paths) {
       await visit(path);
       assert.equal(
@@ -160,6 +196,11 @@ try {
         `one breadcrumb: ${path}`,
       );
       await checkBounds(`${width}px ${path}`);
+      assert.deepEqual(
+        await frameGeometry(),
+        homeFrame,
+        `header, navigation and content width must match home: ${width}px ${path}`,
+      );
       if (
         width === 1440 &&
         ["/news", "/courses", "/teacher-growth", "/privacy"].includes(path)
@@ -262,7 +303,7 @@ try {
   await page.getByRole("button", { name: "注册账号", exact: true }).waitFor();
   assert.deepEqual(errors, []);
   console.log(
-    `PASS: ${paths.length} public pages at 5 widths; consistent breadcrumbs; login/registration/help bounds; mobile navigation and keyboard focus; login errors; password visibility; SMS cooldown; registration availability and retry. No real SMS sent.`,
+    `PASS: ${paths.length} public pages at 7 widths; header, navigation and content widths match home; consistent breadcrumbs; login/registration/help bounds; mobile navigation and keyboard focus; login errors; password visibility; SMS cooldown; registration availability and retry. No real SMS sent.`,
   );
 } finally {
   await browser?.close();

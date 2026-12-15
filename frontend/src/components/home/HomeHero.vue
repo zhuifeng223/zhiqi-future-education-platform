@@ -167,7 +167,7 @@ onUnmounted(() => {
 }
 .carousel-stage {
   position: relative;
-  aspect-ratio: 2.6774;
+  aspect-ratio: 2.92;
   overflow: hidden;
   background: #eef2f4;
 }
@@ -185,7 +185,7 @@ onUnmounted(() => {
 .carousel-slide img {
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: cover;
   display: block;
 }
 .carousel-arrow {
@@ -220,7 +220,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: calc(124 * var(--home-unit, 1px));
+  min-height: 56px;
   gap: 10px;
   padding-inline: calc(20 * var(--home-unit, 1px));
 }
@@ -230,7 +230,7 @@ onUnmounted(() => {
   border-radius: 0;
 }
 .news-carousel .carousel-toolbar {
-  min-height: calc(44 * var(--home-unit, 1px));
+  min-height: 36px;
   padding-inline: 0;
 }
 .news-carousel .carousel-arrow {

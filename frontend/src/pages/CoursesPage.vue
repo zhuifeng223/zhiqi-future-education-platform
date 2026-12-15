@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Search, Star } from 'lucide-vue-next'
 import { useCourses } from '../composables/useCourses'
 import { iconMap } from '../config/portal'
 import { courseCategories } from '../data/homeSections'
+import { courseCenterBanner } from '../data/homeAssets'
 const { keyword, courseCategory, filteredCourses, openCourse } = useCourses()
 function resetFilters() {
   keyword.value = ''
@@ -12,13 +13,11 @@ function resetFilters() {
 </script>
 
 <template>
-  <section class="page-banner container">
-    <div>
-      <span class="kicker">LEARNING CENTER</span>
-      <h1>教学中心</h1>
-      <p>打开一门课程，开启一段充满好奇的旅程。</p>
-    </div>
-    <BookOpen :size="124" :stroke-width="1" />
+  <section class="container catalog-hero" aria-labelledby="course-page-title">
+    <h1 id="course-page-title" class="visually-hidden">
+      教学中心：打开一门课程，开启一段充满好奇的旅程
+    </h1>
+    <img :src="courseCenterBanner" alt="打开一门课程，开启一段充满好奇的旅程" />
   </section>
   <section class="container page-body">
     <div class="toolbar">
@@ -87,6 +86,25 @@ function resetFilters() {
   </section>
 </template>
 <style scoped>
+.catalog-hero {
+  overflow: hidden;
+  aspect-ratio: 2.92;
+  background: #eaf5ff;
+}
+.catalog-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .course-cover {
   position: absolute;
   inset: 0;
@@ -96,5 +114,10 @@ function resetFilters() {
 }
 .course-art:has(.course-cover) > svg {
   visibility: hidden;
+}
+@media (max-width: 700px) {
+  .catalog-hero {
+    aspect-ratio: 1.65;
+  }
 }
 </style>

@@ -4,7 +4,7 @@
 
 ## 启动与首次录入
 
-在 `backend` 运行 `.\mvnw.cmd spring-boot:run`，在 `frontend` 运行 `npm install`、`npm run dev`。API 默认端口 3001，前端默认端口 5173。详细数据库、短信和生产配置见 [后端说明](backend/README.md)。
+在 `backend` 运行 `.\mvnw.cmd spring-boot:run`，在 `frontend` 运行 `npm ci`、`npm run dev`。API 默认端口 3001，前端默认端口 5173。详细数据库、短信和生产配置见 [后端说明](../backend/README.md)。
 
 首次进入后台可点击工作台的“导入现有内容为草稿”，将项目内的 43 条初始内容导入数据库。重复导入不会覆盖已存在的内容，也不会自动公开。逐条检查正文、图片、课程、商品价格和运营资料，保存、预览后发布。不要把示例介绍当作已核实的对外承诺。
 
@@ -71,4 +71,4 @@ AI_DAILY_LIMIT=30
 
 工作台展示数据库实际统计和近期活动；操作日志汇总账号、内容、素材、教学、审核和订单操作。学习记录按用户管理范围展示，部分表格支持导出当前页 CSV。
 
-后端检查：在 `backend` 运行 `.\mvnw.cmd verify`。前端检查：在 `frontend` 运行 `npm run format:check`、`npm run build`。浏览器检查运行 `node scripts/admin-smoke.mjs`，需要 Java、已打包的后端 JAR、Playwright 和 Edge/Chromium，可用 `PLAYWRIGHT_MODULE`、`BROWSER_EXECUTABLE` 指定安装路径。脚本使用独立 H2 数据库和素材目录，不修改正式账号。
+后端检查：在 `backend` 运行 `.\mvnw.cmd verify`。前端检查：在 `frontend` 运行 `npm run format:check`、`npm test`、`npm run build`。浏览器检查运行 `npm run test:browser`，需要 Java、已打包的后端 JAR；Playwright 已声明为开发依赖，执行 `npx playwright install chromium` 安装浏览器，或用 `BROWSER_EXECUTABLE` 指定已有浏览器。脚本使用独立 H2 数据库和素材目录，不修改正式账号。

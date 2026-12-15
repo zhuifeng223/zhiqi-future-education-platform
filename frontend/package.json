@@ -8,7 +8,10 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "format": "prettier --write src vite.config.js scripts",
-    "format:check": "prettier --check src vite.config.js scripts"
+    "format:check": "prettier --check src vite.config.js scripts",
+    "test": "node --test scripts/creator.test.mjs",
+    "test:browser": "node scripts/admin-smoke.mjs",
+    "test:production": "node scripts/production-smoke.mjs"
   },
   "dependencies": {
     "lucide-vue-next": "^0.468.0",
@@ -19,7 +22,11 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
+    "playwright": "^1.65.1",
     "prettier": "^3.9.9",
     "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=22.11.0"
   }
 }

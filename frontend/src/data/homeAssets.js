@@ -1,4 +1,6 @@
 import banner from '../../img/banners/imagination.webp'
+import courseCenterBanner from '../../img/banners/course-center.webp'
+import trainingCenterBanner from '../../img/banners/training-center.webp'
 import hotTopics from '../../img/news/hot-topics.webp'
 import ai from '../../img/courses/artificial-intelligence.webp'
 import programming from '../../img/courses/creative-programming.webp'
@@ -23,7 +25,7 @@ import university from '../../img/photography/university.jpg'
 import laboratory from '../../img/photography/laboratory.jpg'
 import seminar from '../../img/photography/seminar.jpg'
 
-export { banner, hotTopics }
+export { banner, courseCenterBanner, trainingCenterBanner, hotTopics }
 export const courseArtwork = [ai, programming, robotics, design, openClasses]
 export const productResources = [
   {

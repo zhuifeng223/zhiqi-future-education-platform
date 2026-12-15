@@ -1,81 +1,94 @@
 # 智启未来科技教育云平台
 
-Vue 3 + Vite 前端，Spring Boot 3.5.6 + Spring Security + Spring JDBC + H2 / MySQL 后端。登录、分级用户、内容发布、素材、课程学习、教学批阅、作品审核、人工订单及运营统计均已接入后端。后台入口为 `http://localhost:5173/#/admin`，完整操作见 [后台使用指南](ADMIN_GUIDE.md)。
+Vue 3 + Vite 前端，Spring Boot 3.5.6 + Spring Security + Spring JDBC 后端。支持分级账号、内容发布、素材、课程学习、教学批阅、作品审核、人工订单及运营统计。开发环境支持 H2，生产环境使用 MySQL。
 
-本机 MySQL 数据库、表和专用用户已经建立，实际连接配置位于 `backend/.env`。在 IDEA 使用“Spring Boot 后端”配置或在 backend 工作目录运行启动类，会自动连接 MySQL。默认管理员 `13800000000` / `DevAdmin123!`。短信注册支持阿里云和创蓝直连；真实模式需填写已审核签名/模板并确保账号有额度，缺少签名/模板时关闭公开注册。开发可选 console 测试验证码。
+## 项目结构
 
-## 启动
+```text
+project/
+├── frontend/              # 前端源码、网页图片、前端检查脚本
+├── backend/               # 后端源码、测试、运行时 SQL、Maven Wrapper
+├── assets/                # 设计原图、设计参考和素材映射，不参与部署
+├── docs/                  # 操作、数据库、开发规范和历史归档
+├── deploy/                # 部署配置模板、启动脚本和第三方许可
+├── scripts/               # 仓库校验、图片处理、打包及清理工具
+├── .github/workflows/     # 持续集成和静态预览发布
+└── pom.xml                # Maven 聚合入口
+```
 
-后端需要 JDK 17 或更高版本。Maven Wrapper 已随项目提供，首次导入需下载依赖。前端使用 Node.js 和 npm。
+`production/` 为生成的服务器运行包；`artifacts/`、`frontend/dist/`、`backend/target/` 为生成目录。真实 `.env`、数据库和上传素材留在运行环境，不提交、不随构建复制。完整规范见 [项目目录规范](docs/project-structure.md)。
 
-1. 在 IDEA 打开项目根目录并加载根目录 `pom.xml` 为 Maven 项目，等待依赖导入。
-2. 打开 `backend/src/main/java/com/zhiqi/platform/PlatformApplication.java`，点击 main 方法旁边的绿色运行按钮；也可选择共享运行配置“Spring Boot 后端”。建议工作目录设为 `backend`，共享配置已设置。社区版 IDEA 的普通 Java Application 运行方式即可，无需专属 Spring 插件。
-3. 或者在终端启动后端：
+## 本地开发
+
+需要 JDK 17+、Node.js 22.11+ 和 npm。首次构建需要联网下载依赖。
+
+在 `backend` 启动后端：
 
 ```powershell
-cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-4. 在另一个终端启动前端：
+在 `frontend` 启动前端：
 
 ```powershell
-cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-访问 `http://localhost:5173/`。默认 dev 环境首次启动创建本地管理员：手机号 `13800000000`，密码 `DevAdmin123!`，登录后进入后台工作台。未配置 MySQL 时可直接使用 H2，无需复制 `.env`。后端健康检查：`http://127.0.0.1:3001/api/health`。
+Linux/macOS 在根目录使用 `sh backend/mvnw spring-boot:run`；在 IDEA 可加载根目录 `pom.xml`，使用共享运行配置“Spring Boot 后端”，工作目录为 `backend`。
 
-API 默认监听 `127.0.0.1:3001`，Vite 将 `/api` 转发到后端。H2 自动建表，持久化文件为工作目录下 `data/platform.mv.db`；使用共享配置或在 backend 启动时，位于 `backend/data/`。保持工作目录一致，避免读到不同数据库。可选复制 `backend/.env.example` 为 `.env` 或在 IDEA 设置环境变量，覆盖管理员、数据库和短信配置。创建后的账号不会随环境变量变更自动重置密码。
+前端地址 `http://localhost:5173/`，后台入口 `http://localhost:5173/#/admin`。后端默认监听 `127.0.0.1:3001`，健康检查 `/api/health`，Vite 代理 `/api`。
 
-后端已移除 Node 服务与 npm 启动脚本，后端命令统一使用 Java/Maven。若以前自行生成过 SQLite 文件，需要单独迁移；Spring Boot 不会覆盖或读取这些旧文件。
+未配置数据库时使用 H2，文件位于启动工作目录的 `data/`。开发环境首次创建管理员 `13800000000` / `DevAdmin123!`；已有账号不会随环境变量变化重置密码。可复制 `backend/.env.example` 为 `.env` 配置 MySQL、短信和管理员。详细说明见 [后端说明](backend/README.md)。
 
-MySQL 配置：先按后端说明创建数据库和专用账号，将 `backend/.env.example` 复制为 `.env` 并填写相同密码，选择 `spring.profiles.active=dev,mysql`。数据库配置和真实手机号短信注册步骤见 [backend/README.md](backend/README.md)。
+## 验证与构建
 
-## 用户体系
+从根目录执行：
 
-| 角色 | 创建方式 | 学习权限 | 管理范围 |
-| --- | --- | --- | --- |
-| 普通用户 ordinary | 手机短信验证自行注册 | 暂未开通 | 自己的账号 |
-| 可学习用户 learner | 确认购买后开通，或老师在名额内创建 | 有 | 自己的账号 |
-| 校长 principal | 管理员为购买机构创建 | 有 | 自己创建的老师，以及这些老师名下的学生 |
-| 老师 teacher | 校长在名额内创建，或管理员指定所属校长 | 有 | 自己创建的学生 |
-| 最大管理员 admin | 首次启动配置，或已有管理员创建 | 有 | 全部用户 |
-| 政府账号 government | 管理员创建 | 独立统计入口 | 只读汇总数据，无用户明细与管理权限 |
+```powershell
+node scripts/check-git-files.mjs
+```
 
-管理员设置校长的老师名额和学校学生总名额；校长分配学生名额给老师，分配总量不能超过学校总名额。老师创建学生时消耗自己的名额。停用账号不释放名额，避免通过反复停用绕过限制。停用校长或老师会同时阻止其下级账号继续登录与访问。
+在 `backend` 执行：
 
-政府账号登录后进入独立的 `/government` 页面，仅展示用户总量、启用账号数、角色分布和已确认购买记录数。其他门户页面会跳回该页面。
+```powershell
+.\mvnw.cmd --batch-mode verify
+```
 
-## 短信与购买
+在 `frontend` 执行：
 
-开发默认 `SMS_MODE=console`：界面显示测试验证码，**不会发送真实短信**。配置 `SMS_MODE=aliyun`、RAM AccessKey、已审核签名和模板 Code 可使用阿里云短信；签名需完成运营商报备，最终送达以回执为准。也支持 `SMS_MODE=chuanglan` 与 `SMS_MODE=webhook`。缺少签名/模板时保持公开注册关闭。配置细节见 [后端短信说明](backend/README.md#手机号注册与真实短信)。生产包默认 `SMS_MODE=disabled`，生产禁止测试验证码，现有账号及分级创建不受影响。
+```powershell
+npm ci
+npm run format:check
+npm test
+npm run build
+npm run test:production
+```
 
-公开注册开放时必须验证短信。内部账号由有权限的上级创建，使用初始或重置密码登录后必须先修改密码。账户页支持姓名修改、权限说明、查看登录会话和退出其他登录。机构、管理、政府角色无法通过公开注册获取。
+浏览器回归需要 Chromium，首次执行 `npx playwright install chromium`，然后 `npm run test:browser`。可通过 `BROWSER_EXECUTABLE` 指定已有浏览器；检查使用隔离的 H2 内存库。更多命令见 [前端说明](frontend/README.md)。
 
-商城订单使用服务端价格快照。用户提交购买凭证，管理员线下核实后确认并开通学习权益；凭证全局唯一。退款操作仅记录已完成的人工退款，不转账或自动撤销角色。尚未接入支付供应商。AI 保留服务端 HTTPS 网关配置入口，未配置时明确提示不可用。
+## 服务器部署
 
-## 代码组织
+后端验证及前端构建成功后，在根目录生成发布包：
 
-前端的布局、路由页面、业务 composable、认证状态和服务端数据状态分别存放；页面名称与 URL 的完整对照见前端说明。后端按 Controller / Service / Repository 分层，用户 DTO 与数据库记录分开，列表支持服务端分页，配额事务按机构加锁。项目根目录 `.editorconfig` 统一编码和缩进规则。
+```powershell
+node scripts/package-production.mjs
+```
 
-内容草稿与发布版本分离；首次可在后台导入 43 条初始草稿，核实后逐条发布。个人作品、任务、学习进度和收藏保存到服务端，不读取旧浏览器演示缓存。素材目录须与数据库配套备份。
+将 `production/` 中的运行文件传到服务器。服务器需要 JDK 17+、MySQL 8.0.16+、Nginx 和 HTTPS；无需上传源码、设计原图或 `node_modules`。填写生产配置，按 [生产部署说明](deploy/README.md) 启动，并配置同域 `/api` 代理。
 
-## 源码索引与验证
+生产使用 `prod,mysql`、实际 `PUBLIC_ORIGIN` 和管理员强密码；默认关闭公开短信注册，现有账号和分级开户可继续使用。启用短信需配置供应商，AI 可保持未配置。发布包不会复制本机密钥、账号数据库及上传素材；迁移已有服务时须另行迁移数据库和素材。
 
-- [frontend/README.md](frontend/README.md)：每个页面的 URL、名称和源码文件。
-- [backend/README.md](backend/README.md)：接口、配置、权限和部署说明。
-- [REVIEW_REPORT.md](REVIEW_REPORT.md)：完成范围、六类角色、验证结果和清理状态。
-- [H2 建表 SQL](backend/src/main/resources/schema.sql)、[MySQL 建表 SQL](backend/sql/schema-mysql.sql)及[数据库说明](backend/sql/README.md)。
-- 后端检查：在 `backend` 运行 `.\mvnw.cmd verify`（已安装 Maven 时也可 `mvn verify`）。
-- 前端构建：在 `frontend` 运行 `npm run build`。
-- 可选浏览器检查：`frontend/scripts/browser-smoke.mjs`，使用内存数据库，不改动正式账号。
+GitHub Pages 工作流用于静态预览；完整业务需要 Spring Boot 服务。发布包校验通过后，可运行 `powershell -File scripts/clean-generated.ps1` 预览生成目录清理范围，核对后加 `-Apply` 执行。
 
-生产发布使用 HTTPS 同域代理 `/api`，配置 prod,mysql、实际 PUBLIC_ORIGIN 及管理员强密码。可关闭公开注册，不依赖验证码或 AI 服务。prod 拒绝开发密码，包括已有管理员的已知开发密码。构建后运行 `node scripts/package-production.mjs` 生成精简生产包，部署步骤见 [deploy/README.md](deploy/README.md)。GitHub Pages 无法独立提供后端功能。
+## 文档入口
 
-生成目录清理：`scripts/clean-generated.ps1` 默认只预览，核对运行包校验和后列出固定清理范围；加 `-Apply` 才删除开发依赖、截图和编译产物。实际配置、数据库、上传素材和源码保留。
-
-## Git 文件范围与推送
-
-提交前运行 `node scripts/check-git-files.mjs`，提交后运行 `node scripts/check-git-files.mjs --committed`。新增源码需要 `git add -A`；仅使用 `git commit -am` 会遗漏未跟踪文件。完整提交范围、忽略规则和自动检查说明见 [GIT_GUIDE.md](GIT_GUIDE.md)。真实 `backend/.env`、数据库、运行依赖和构建输出保留在本机，不进入 Git；源码、SQL、依赖锁文件与 Maven Wrapper 必须提交。
+- [服务器部署记录](docs/server-deployment.md)：当前域名、服务管理和首次登录方式。
+- [部署前检查结果](docs/deployment-readiness.md)：本次整理、验证和剩余事项。
+- [后台使用指南](docs/admin-guide.md)：角色、内容、教学、订单与素材管理。
+- [数据库说明](docs/database.md)：表用途、SQL 来源及备份。
+- [前端说明](frontend/README.md)：页面路由、素材与浏览器检查。
+- [后端说明](backend/README.md)：接口、数据库、短信及生产配置。
+- [素材源文件](assets/README.md)：原图、设计参考及图片再生成。
+- [Git 工作流](docs/git-guide.md)：提交范围、共享钩子和持续集成。
+- [历史复查记录](docs/archive/review-2026-11-09.md)：历史状态，仅供追溯。

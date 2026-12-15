@@ -9,6 +9,7 @@ import { platform, loadPublic } from './stores/platform'
 import ContentDetailsDialog from './components/dialogs/ContentDetailsDialog.vue'
 import { provideUi } from './composables/useUi'
 import { authStore } from './stores/auth'
+import { homeTopicPaths } from './data/homeSections'
 import { restoreSession, setSession, landingPage } from './services/auth'
 const { toast, notify } = provideUi()
 const route = useRoute()
@@ -51,6 +52,7 @@ function authRequired(event) {
 }
 const publishedPage = computed(() =>
   route.path !== '/organization' &&
+  !homeTopicPaths.includes(route.path) &&
   !route.meta.adminShell &&
   !route.meta.authenticated &&
   !route.meta.roles &&

@@ -2,7 +2,7 @@
 
 Vue 3 + Vite + Vue Router。运行 `npm ci`、`npm run dev`，构建 `npm run build`。后端默认 `127.0.0.1:3001`，开发代理见 `vite.config.js`。格式化运行 `npm run format`，检查运行 `npm run format:check`。
 
-后台入口：`http://localhost:5173/#/admin`。内容发布、素材、教学、作品审核、人工订单及 AI 配置说明见 [后台使用指南](../ADMIN_GUIDE.md)。
+后台入口：`http://localhost:5173/#/admin`。内容发布、素材、教学、作品审核、人工订单及 AI 配置说明见 [后台使用指南](../docs/admin-guide.md)。
 
 ## 页面源码索引
 
@@ -67,7 +67,7 @@ Vue 3 + Vite + Vue Router。运行 `npm ci`、`npm run dev`，构建 `npm run bu
 
 `scripts/admin-smoke.mjs` 临时启动 Spring Boot JAR 与 Vite，使用隔离 H2 和素材目录，覆盖内容发布、素材、分级用户、教学、学习、作品审核、人工订单、政府隔离以及桌面/手机布局。`scripts/browser-smoke.mjs` 为兼容入口。
 
-先在 backend 打包；需 Java、Playwright 和 Edge/Chromium。可用 `PLAYWRIGHT_MODULE`、`BROWSER_EXECUTABLE` 指定已有安装，然后在 frontend 运行：
+先在 backend 打包；需 Java 和 Chromium；Playwright 已列入开发依赖。先在 frontend 执行 `npm ci` 和 `npx playwright install chromium`，也可用 `BROWSER_EXECUTABLE` 指定已有浏览器，然后运行：
 
 ```powershell
 node scripts/admin-smoke.mjs
@@ -81,8 +81,10 @@ node scripts/admin-smoke.mjs
 
 ## 公开信息与素材
 
+首页使用居中、最大 1200px 的内容列，桌面横幅约 411px 高；白色页脚与内容区域分开，避免背景插画贯穿页面。布局入口为 `src/styles/home-page.css`、`src/styles/home-frame.css` 和 `src/components/home/HomeHero.vue`。`node ../scripts/check-home-design.mjs` 检查栏目交互、图片、内容宽度以及手机和平板下的溢出和标题截断。
+
 后台“网站设置”维护已核实的运营、联系和备案资料。前端 `.env.local` 的 `VITE_` 字段仅用于公开信息的备用值，所有值都会进入构建，不能填写密钥。AI 令牌只放后端配置。
 
-页面静态图片按用途分类保存在 `img/`。首页使用裁切透明留白并压缩后的 WebP，原图按英文语义名称保存在 `img/originals/`；旧摄影素材归入 `img/photography/` 和 `img/banners/archive/`。首页素材入口为 `src/data/homeAssets.js`，目录和命名说明见 `img/README.md`，对应原始文件见 `img/asset-manifest.json`。在项目根目录执行 `python scripts/prepare-home-assets.py` 可重新生成首页图片，执行 `python scripts/optimize-portal-images.py` 可重新生成旧摄影 WebP。上传文件位于后端素材目录，需与数据库共同备份。
+页面静态图片按用途分类保存在 `img/`。首页使用裁切透明留白并压缩后的 WebP，原图按英文语义名称统一保存在根目录 `assets/source/`；旧摄影素材归入 `img/photography/` 和 `img/banners/archive/`。首页素材入口为 `src/data/homeAssets.js`，目录和命名说明见 `img/README.md`，对应原始文件见 `../assets/asset-manifest.json`。在项目根目录执行 `python scripts/prepare-home-assets.py` 可重新生成首页图片，执行 `python scripts/optimize-portal-images.py` 可重新生成旧摄影 WebP。上传文件位于后端素材目录，需与数据库共同备份。
 
-数据库结构及用途见 [SQL 说明](../backend/sql/README.md)。
+数据库结构及用途见 [SQL 说明](../docs/database.md)。

@@ -11,25 +11,12 @@ import huichuangLogo from '../../img/brand/huichuang-logo.webp'
 import followQr from '../../img/brand/follow-qr.png'
 import '../styles/home-frame.css'
 const visibleNav = computed(() =>
-  nav
-    .filter((item) => {
-      const section = homeSections.find(
-        (s) => s.path === item.path || (s.id === 'courses' && item.path === '/courses'),
-      )
-      return !section || platform.sections.find((c) => c.key === section.id)?.visible !== false
-    })
-    .map((item) => {
-      const section = homeSections.find((s) => s.path === item.path)
-      const config = section && platform.sections.find((c) => c.key === section.id)
-      return {
-        ...item,
-        label: config?.title || item.label,
-        children: item.children?.map((child) => ({
-          ...child,
-          label: platform.pages.find((p) => p.path === child.path)?.title || child.label,
-        })),
-      }
-    }),
+  nav.filter((item) => {
+    const section = homeSections.find(
+      (s) => s.path === item.path || (s.id === 'courses' && item.path === '/courses'),
+    )
+    return !section || platform.sections.find((c) => c.key === section.id)?.visible !== false
+  }),
 )
 import { useUi } from '../composables/useUi'
 import { landingPage, logout } from '../services/auth'
@@ -60,7 +47,9 @@ onMounted(() => document.addEventListener('click', dismissMenus))
 onUnmounted(() => document.removeEventListener('click', dismissMenus))
 const pageTitle = computed(
   () =>
-    platform.pages.find((item) => item.path === page.value)?.title ||
+    (page.value === '/teacher-growth'
+      ? '教室成长中心'
+      : platform.pages.find((item) => item.path === page.value)?.title) ||
     String(route.name || '页面')
       .split('-')
       .at(-1),

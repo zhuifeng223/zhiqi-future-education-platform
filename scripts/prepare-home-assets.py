@@ -1,16 +1,15 @@
 """Organize supplied artwork and generate cropped, optimized website assets.
 
 Run from any directory: python scripts/prepare-home-assets.py
-Source artwork is preserved, with descriptive names, in frontend/img/originals/home.
+Source artwork is preserved in assets/source/home and assets/source/portal.
 """
 from pathlib import Path
 import json
-import shutil
 from PIL import Image, ImageChops, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / 'frontend' / 'img'
-SOURCE = ROOT / '图片' / '图片'
+ORIGINALS = ROOT / 'assets' / 'source'
 ARTWORK = [
     ('1轮播图/d4ca41b020ec791b3fe69a6a199a34ee.jpg', 'banners/imagination', None),
     ('2资讯/e7800fea406c2834c7b3c72f101fbaeb.jpg', 'news/hot-topics', 'white'),
@@ -34,6 +33,10 @@ ARTWORK = [
     ('6教师培养/f5bbc0974c05437107e34c2aef345e84.png', 'teachers/teacher-certification', 'alpha'),
     ('logo/aa1010c4cb4d0abf3c91cdacf0b3454f.png', 'brand/huichuang-logo', 'alpha'),
 ]
+PORTAL_ARTWORK = [
+    ('portal/course-center.png', 'banners/course-center', (1920, 1000)),
+    ('portal/training-center.png', 'banners/training-center', (1920, 1000)),
+]
 
 
 def save_webp(image, output, size, quality=90):
@@ -44,12 +47,16 @@ def save_webp(image, output, size, quality=90):
 
 def main():
     manifest = []
+    for source_name, target, size in PORTAL_ARTWORK:
+        original = ORIGINALS / source_name
+        with Image.open(original) as raw:
+            image = ImageOps.exif_transpose(raw).convert('RGB')
+            save_webp(image, IMAGES / f'{target}.webp', size, 88)
+            manifest.append({'source': source_name, 'original': original.relative_to(ROOT).as_posix(),
+                             'web': f'{target}.webp', 'crop': None, 'size': list(image.size)})
+
     for source_name, target, crop in ARTWORK:
-        source = SOURCE / source_name
-        original = IMAGES / 'originals' / 'home' / f'{target}{source.suffix}'
-        original.parent.mkdir(parents=True, exist_ok=True)
-        if source.exists():
-            shutil.copy2(source, original)
+        original = ORIGINALS / 'home' / f'{target}{Path(source_name).suffix}'
         with Image.open(original) as raw:
             image = ImageOps.exif_transpose(raw)
             box = None
@@ -72,35 +79,11 @@ def main():
                 favicon = Image.new('RGBA', (64, 64), (255, 255, 255, 0))
                 favicon.paste(icon, ((64 - icon.width) // 2, (64 - icon.height) // 2))
                 favicon.save(IMAGES / 'brand/favicon.png')
-            manifest.append({'source': source_name, 'original': str(original.relative_to(IMAGES)).replace('\\', '/'),
+            manifest.append({'source': source_name, 'original': original.relative_to(ROOT).as_posix(),
                              'web': f'{target}.webp', 'crop': box, 'size': list(image.size)})
 
-    # Archive existing photography under descriptive names and update consumers.
-    photos = {'DSC_2630': 'pink-blossoms', 'DSC_2744': 'spring-branches',
-              'DSC_0830': 'night-bookshop', 'DSC_4070': 'portal-landscape'}
-    for stem, name in photos.items():
-        for suffix in ('.jpg', '.JPG', '.webp'):
-            old = IMAGES / f'{stem}{suffix}'
-            if old.exists():
-                folder = 'banners/archive' if suffix == '.webp' else 'originals/photography'
-                dest = IMAGES / folder / f'{name}{suffix.lower()}'
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(str(old), str(dest))
-    # The landscape original used to live outside img.
-    old = ROOT / 'frontend' / 'DSC_4070.jpg'
-    if old.exists():
-        dest = IMAGES / 'originals/photography/portal-landscape.jpg'
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(old), str(dest))
-    for name in ('classroom', 'digital-learning', 'engineering', 'laboratory', 'university', 'seminar'):
-        old = IMAGES / f'{name}.jpg'
-        if old.exists():
-            dest = IMAGES / 'photography' / old.name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(old), str(dest))
-
     # Reuse the supplied banner illustration for the large footer background.
-    with Image.open(IMAGES / 'originals/home/banners/imagination.jpg') as raw:
+    with Image.open(ORIGINALS / 'home/banners/imagination.jpg') as raw:
         image = raw.crop((1480, 0, raw.width, raw.height)).convert('RGBA')
         # Flood only the exterior sky: preserve the blue parts inside the book.
         mask = Image.new('L', image.size, 0)
@@ -126,13 +109,13 @@ def main():
         image.putalpha(image.getchannel('A').filter(ImageFilter.GaussianBlur(.65)))
         save_webp(image, IMAGES / 'backgrounds/learning-illustration.webp', (1780, 1080), 90)
 
-    reference = ROOT / 'artifacts/design-reference.jpg'
+    reference = ORIGINALS / 'design/homepage-reference.jpg'
     if reference.exists():
         # This is the actual QR provided in the design, not an invented code.
         with Image.open(reference) as raw:
             qr = raw.crop((700, 5280, 860, 5440)).convert('L').point(lambda v: 255 if v > 140 else 0)
             qr.save(IMAGES / 'brand/follow-qr.png')
-    (IMAGES / 'asset-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (ROOT / 'assets/asset-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Prepared {len(manifest)} supplied assets; originals preserved and photography organized.')
 
 

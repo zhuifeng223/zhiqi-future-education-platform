@@ -1,5 +1,5 @@
 -- 智启未来：H2 建表脚本；Spring Boot 启动时自动执行。
--- H2 主结构以本文件为准；附加平台模块另见 backend/sql/platform-tables-h2.sql。
+-- H2 完整表结构以本文件为准；数据库说明见 docs/database.md。
 -- 时间戳以数据库时间保存；会话和验证码过期时间为毫秒级 Unix 时间。
 -- 普通 ordinary、可学习 learner、校长 principal、老师 teacher、管理员 admin、政府 government。
 

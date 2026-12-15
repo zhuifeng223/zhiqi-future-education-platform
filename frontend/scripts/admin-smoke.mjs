@@ -1,5 +1,5 @@
 // Real browser regression on an isolated H2 database; never touches backend/.env data.
-import { createRequire } from 'node:module'
+import { chromium } from 'playwright'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import { mkdirSync, existsSync } from 'node:fs'
@@ -9,14 +9,7 @@ import { createServer } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { pythonRuntime } from './python-runtime.mjs'
 import { staticFrontend } from './static-server.mjs'
-const require = createRequire(import.meta.url)
 const root = fileURLToPath(new URL('..', import.meta.url))
-let playwright
-try {
-  playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright')
-} catch {
-  playwright = require(resolve(root, '../artifacts/browser-tools/node_modules/playwright'))
-}
 const previewDir = resolve(root, '../artifacts/browser')
 mkdirSync(previewDir, { recursive: true })
 const password = 'Browser-test-password-123'
@@ -109,7 +102,7 @@ try {
   await vite.listen()
   const origin = `http://127.0.0.1:${vite.httpServer.address().port}`
   const edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
-  browser = await playwright.chromium.launch({
+  browser = await chromium.launch({
     headless: true,
     ...(process.env.BROWSER_EXECUTABLE
       ? { executablePath: process.env.BROWSER_EXECUTABLE }
