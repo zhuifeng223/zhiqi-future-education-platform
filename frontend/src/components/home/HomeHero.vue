@@ -42,6 +42,19 @@ let timer, media
 function select(index) {
   current.value = (index + slides.value.length) % slides.value.length
 }
+let touchStart
+function beginSwipe(event) {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null
+}
+function endSwipe(event) {
+  if (!touchStart || slides.value.length < 2) return
+  const end = event.changedTouches[0]
+  const dx = end.clientX - touchStart.clientX
+  const dy = end.clientY - touchStart.clientY
+  touchStart = null
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5)
+    select(current.value + (dx < 0 ? 1 : -1))
+}
 function changeMotion() {
   reducedMotion.value = media.matches
 }
@@ -80,7 +93,7 @@ onUnmounted(() => {
     <h1 v-if="variant === 'banner'" class="visually-hidden">
       慧创教育，让每一个奇思妙想都成为可能
     </h1>
-    <div class="carousel-stage">
+    <div class="carousel-stage" @touchstart.passive="beginSwipe" @touchend.passive="endSwipe">
       <div
         v-for="(slide, index) in slides"
         :key="`${slide.src}-${index}`"
@@ -93,6 +106,7 @@ onUnmounted(() => {
         <img
           :src="slide.src"
           :alt="slide.alt"
+          @error.once="slide.fallback && ($event.target.src = slide.fallback)"
           :style="{ objectPosition: slide.position }"
           :fetchpriority="index === 0 ? 'high' : 'auto'"
         />
@@ -102,7 +116,9 @@ onUnmounted(() => {
           class="slide-news-link"
           :tabindex="current === index ? 0 : -1"
         >
-          <span>{{ slide.label }}</span>
+          <slot name="headline" :slide="slide"
+            ><span>{{ slide.label }}</span></slot
+          >
         </RouterLink>
       </div>
       <button

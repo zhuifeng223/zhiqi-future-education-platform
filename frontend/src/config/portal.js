@@ -107,7 +107,7 @@ export function matchesNewsCategory(item, category) {
     item.category === '政策' ? '相关政策' : item.category === '公告' ? '通知公告' : item.category
   return actual === category
 }
-export const newsTabs = ['全部', '中心新闻', '行业动态', '相关政策', '通知公告', '相关活动', '赛事']
+export const newsTabs = [{ key: '', label: '全部' }, ...homeNewsSections]
 export const navGroups = {
   '/courses': [
     '/courses',

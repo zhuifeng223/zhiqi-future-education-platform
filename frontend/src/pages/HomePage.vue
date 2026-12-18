@@ -68,7 +68,7 @@ const newsSlides = computed(() =>
     alt: item.cover ? item.title : '热点资讯 · 共同关注 · 聚焦时事',
     label: item.title,
     position: '50% 50%',
-    to: { path: '/news', query: { article: item.id } },
+    to: { name: '资讯详情', params: { id: item.id } },
   })),
 )
 const activeProductTab = ref('resources')
@@ -150,7 +150,7 @@ function competitionItems(section) {
               <RouterLink
                 v-for="(item, index) in newsItems"
                 :key="item.id"
-                :to="{ path: '/news', query: { article: item.id } }"
+                :to="{ name: '资讯详情', params: { id: item.id } }"
                 :class="['home-news-link', { 'home-news-lead': index === 0 }]"
               >
                 <span class="news-link-category">{{ item.category }}</span

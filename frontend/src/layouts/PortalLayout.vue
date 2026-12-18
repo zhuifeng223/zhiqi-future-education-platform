@@ -55,6 +55,8 @@ const pageTitle = computed(
       .at(-1),
 )
 const breadcrumbParent = computed(() => {
+  if (route.meta.parentPath === '/news')
+    return { path: { path: '/news', query: route.query }, label: '新闻资讯' }
   const section = homeSections.find((item) => item.items.some((child) => child.path === page.value))
   if (section) return { path: section.path, label: section.title }
   if (page.value.startsWith('/learn/')) return { path: '/courses', label: '教学中心' }
@@ -181,7 +183,12 @@ async function signOut() {
             @focusout="!$event.currentTarget.contains($event.relatedTarget) && (openMenu = null)"
             @keydown.esc.stop.prevent="closeMenu"
           >
-            <div :class="['portal-nav-heading', { active: isNavActive(item) }]">
+            <div
+              :class="[
+                'portal-nav-heading',
+                { active: isNavActive(item) || route.meta.parentPath === item.path },
+              ]"
+            >
               <button
                 class="portal-nav-link"
                 :aria-current="isLinkActive(item.path) ? 'page' : undefined"

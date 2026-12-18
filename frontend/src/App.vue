@@ -52,6 +52,7 @@ function authRequired(event) {
 }
 const publishedPage = computed(() =>
   route.path !== '/organization' &&
+  route.meta.parentPath !== '/news' &&
   !homeTopicPaths.includes(route.path) &&
   !route.meta.adminShell &&
   !route.meta.authenticated &&

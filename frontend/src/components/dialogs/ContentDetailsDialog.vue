@@ -43,13 +43,6 @@ const { currentCourse, toggleFavorite, enroll } = useCourses()
             <ArrowRight :size="16" />
           </button>
         </div> </template
-      ><template v-else-if="dialog.kind === 'news'"
-        ><span class="kicker">{{ dialog.item.category }} / {{ dialog.item.date }}</span>
-        <h2>{{ dialog.item.title }}</h2>
-        <p>{{ dialog.item.excerpt }}</p>
-        <div class="article-body">
-          <div class="content-prose">{{ dialog.item.body || dialog.item.excerpt }}</div>
-        </div> </template
       ><template v-else-if="dialog.kind === 'work'"
         ><span class="kicker">STUDENT SHOWCASE</span>
         <div :class="['modal-icon', dialog.item.color]">

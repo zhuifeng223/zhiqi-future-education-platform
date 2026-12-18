@@ -26,6 +26,12 @@ const routes = [
     })),
   { path: '/', name: '首页', component: () => import('../pages/HomePage.vue') },
   { path: '/news', name: '新闻资讯', component: () => import('../pages/NewsPage.vue') },
+  {
+    path: '/news/:id',
+    name: '资讯详情',
+    meta: { parentPath: '/news' },
+    component: () => import('../pages/NewsDetailPage.vue'),
+  },
   { path: '/courses', name: '课程资源', component: () => import('../pages/CoursesPage.vue') },
   {
     path: '/learning',
@@ -173,9 +179,22 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior(to, from, savedPosition) {
+    if (to.path === '/news') {
+      if (savedPosition) return savedPosition
+      if (from.path === '/news' && to.query.q !== from.query.q) return false
+      if (from.path === '/news' || from.meta.parentPath === '/news')
+        return { el: '#news-feed', top: 16, behavior: 'instant' }
+    }
+    return { top: 0 }
+  },
 })
 router.beforeEach(async (to) => {
+  // 兼容原来在资讯列表中打开弹窗的分享链接。
+  if (to.path === '/news' && typeof to.query.article === 'string' && to.query.article) {
+    const { article, ...query } = to.query
+    return { name: '资讯详情', params: { id: article }, query, replace: true }
+  }
   try {
     await restoreSession({
       force: Boolean(to.meta.authenticated || to.meta.roles || to.meta.learning),

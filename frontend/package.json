@@ -11,6 +11,7 @@
     "format:check": "prettier --check src vite.config.js scripts",
     "test": "node --test scripts/creator.test.mjs",
     "test:browser": "node scripts/admin-smoke.mjs",
+    "test:news": "node scripts/news-smoke.mjs",
     "test:production": "node scripts/production-smoke.mjs"
   },
   "dependencies": {
