@@ -253,7 +253,7 @@ const slides = computed(() => [
   border-bottom: 1px solid #e5e9ef;
 }
 .thumb {
-  aspect-ratio: 1.6;
+  aspect-ratio: var(--news-cover-ratio);
   overflow: hidden;
   background: #edf1f7;
 }
@@ -414,9 +414,6 @@ const slides = computed(() => [
     grid-template-columns: 33% minmax(0, 1fr);
     padding: 18px 0;
     gap: 14px;
-  }
-  .thumb {
-    aspect-ratio: 1.2;
   }
   .summary h2 {
     font-size: 16px;

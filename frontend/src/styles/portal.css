@@ -1,6 +1,7 @@
 /* Shared portal frame and page primitives. Home artwork stays in home-page.css. */
 :root {
   --portal-width: 1280px;
+  --news-cover-ratio: 1.8;
   --portal-gutter: 48px;
   --brand-primary: #2863e6;
   --brand-deep: #1045bd;

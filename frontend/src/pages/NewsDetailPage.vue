@@ -114,8 +114,9 @@ h1 {
 img:not([hidden]) {
   display: block;
   margin: 0 auto 30px;
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  aspect-ratio: var(--news-cover-ratio);
+  object-fit: cover;
 }
 .copy {
   white-space: pre-wrap;

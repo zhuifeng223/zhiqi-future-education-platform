@@ -242,7 +242,7 @@ onUnmounted(() => {
 }
 .news-carousel .carousel-stage {
   height: auto;
-  aspect-ratio: 1.8;
+  aspect-ratio: var(--news-cover-ratio);
   border-radius: 0;
 }
 .news-carousel .carousel-toolbar {
