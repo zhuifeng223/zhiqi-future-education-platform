@@ -264,12 +264,6 @@ function competitionItems(section) {
               <h3>{{ item.customTitle || teacherCopy[item.path].title || item.title }}</h3>
               <p>{{ item.customDescription ?? teacherCopy[item.path].description }}</p>
             </div>
-            <img
-              class="teacher-card-decoration"
-              :src="teacherArtwork[item.path]"
-              alt=""
-              loading="lazy"
-            />
           </RouterLink>
         </div>
         <div v-else-if="section.id === 'study-tours'" class="home-study-grid">

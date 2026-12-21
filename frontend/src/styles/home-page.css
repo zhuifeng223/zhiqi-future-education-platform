@@ -348,7 +348,6 @@
   gap: 24px 32px;
 }
 .home-teacher-card {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -358,7 +357,6 @@
   padding: calc(14 * var(--home-unit)) calc(22 * var(--home-unit));
   overflow: hidden;
   background: #fff;
-  isolation: isolate;
 }
 .teacher-card-icon {
   display: grid;
@@ -384,7 +382,6 @@
   object-fit: contain;
 }
 .teacher-card-copy {
-  z-index: 1;
   min-width: 0;
 }
 .teacher-card-copy h3 {
@@ -400,14 +397,6 @@
   color: #596575;
   line-height: 1.5;
   white-space: nowrap;
-}
-.teacher-card-decoration {
-  position: absolute;
-  z-index: -1;
-  width: calc(225 * var(--home-unit));
-  right: calc(16 * var(--home-unit));
-  bottom: calc(-65 * var(--home-unit));
-  opacity: 0.35;
 }
 .home-center-study-tours {
   margin-top: 0;
@@ -761,10 +750,6 @@
   .teacher-card-copy h3 {
     font-size: 19px;
     margin-bottom: 9px;
-  }
-  .teacher-card-decoration {
-    width: 145px;
-    bottom: -35px;
   }
   .home-center-study-tours {
     margin-top: 0;
