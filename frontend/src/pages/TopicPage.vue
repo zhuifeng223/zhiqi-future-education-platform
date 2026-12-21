@@ -61,12 +61,16 @@ const topic = computed(() => section.value.items.find((item) => item.path === ro
 const pageContent = computed(() => platform.pages.find((item) => item.path === route.path))
 const sectionTitle = computed(() =>
   section.value.id === 'teachers'
-    ? '教室成长中心'
+    ? section.value.title
     : pageContent.value?.title || section.value.title,
 )
-const topicTitle = computed(
-  () => pageContent.value?.title || topic.value?.title || sectionTitle.value,
-)
+const topicTitle = computed(() => {
+  const title = pageContent.value?.title
+  // 兼容已发布的旧版默认标题，保留运营人员自定义的标题。
+  if (section.value.id === 'teachers' && !topic.value && title === '教室成长中心')
+    return section.value.title
+  return title || topic.value?.title || sectionTitle.value
+})
 const topicDescription = computed(
   () => pageContent.value?.summary || topic.value?.description || section.value.description,
 )

@@ -158,7 +158,7 @@
     "slug": "teachers",
     "sortOrder": 3,
     "data": {
-      "title": "教室成长中心",
+      "title": "教师成长中心",
       "key": "teachers",
       "description": "围绕政策、教学与交流，支持教师专业成长。",
       "visible": true
@@ -169,7 +169,7 @@
     "slug": "teacher-growth",
     "sortOrder": 3,
     "data": {
-      "title": "教室成长中心",
+      "title": "教师成长中心",
       "path": "/teacher-growth",
       "summary": "围绕政策、教学与交流，支持教师专业成长。",
       "body": "围绕政策、教学与交流，支持教师专业成长。"

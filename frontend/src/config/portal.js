@@ -13,7 +13,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-vue-next'
-import { homeSections } from '../data/homeSections'
+import { homeSections, teacherGrowthTitle } from '../data/homeSections'
 
 export const iconMap = {
   BrainCircuit,
@@ -46,7 +46,7 @@ export const nav = [
     path: '/courses',
     children: [{ label: '课程资源', path: '/courses' }],
   },
-  { label: '教室成长中心', path: '/teacher-growth' },
+  { label: teacherGrowthTitle, path: '/teacher-growth' },
   {
     label: '赛事',
     path: '/competitions',
@@ -169,7 +169,7 @@ export const infoPages = {
     icon: GraduationCap,
   },
   '/teacher-growth': {
-    title: '教室成长中心',
+    title: teacherGrowthTitle,
     kicker: 'TEACHER DEVELOPMENT',
     description: '面向教师的课程与教学支持入口。',
     body: '教师培训和教学资料正在整理。你可以先浏览现有课程资源。',

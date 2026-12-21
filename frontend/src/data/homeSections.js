@@ -20,6 +20,7 @@ import {
   Palette,
 } from 'lucide-vue-next'
 
+export const teacherGrowthTitle = '教师成长中心'
 export const courseCategories = ['人工智能', '编程创造', '机器人', '创意设计']
 export const homeCourseModules = [
   {
@@ -134,7 +135,7 @@ export const homeSections = [
   },
   {
     id: 'teachers',
-    title: '教室成长中心',
+    title: teacherGrowthTitle,
     description: '围绕政策、教学与交流，支持教师专业成长。',
     path: '/teacher-growth',
     items: [

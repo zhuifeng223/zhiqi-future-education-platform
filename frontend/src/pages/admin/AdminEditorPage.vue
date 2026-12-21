@@ -3,6 +3,7 @@ import { computed, ref, onMounted, watch } from 'vue'
 import { useRoute, useRouter, RouterLink, onBeforeRouteLeave } from 'vue-router'
 import { api } from '../../services/api'
 import { loadPublic } from '../../stores/platform'
+import { teacherGrowthTitle } from '../../data/homeSections'
 import { useUi } from '../../composables/useUi'
 import AssetField from '../../components/admin/AssetField.vue'
 import ContentPreview from '../../components/admin/ContentPreview.vue'
@@ -260,7 +261,7 @@ onMounted(load)
             <option value="courses">课程服务中心</option>
             <option value="products">产品服务中心</option>
             <option value="competitions">赛事中心</option>
-            <option value="teachers">教室成长中心</option>
+            <option value="teachers">{{ teacherGrowthTitle }}</option>
             <option value="study-tours">研学中心</option>
           </select></label
         ><label class="admin-checkbox"

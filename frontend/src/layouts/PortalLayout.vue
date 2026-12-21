@@ -5,7 +5,7 @@ import { site } from '../config/site'
 import { ChevronDown, ChevronRight, Menu, Search, UserRound, X } from 'lucide-vue-next'
 import { authStore as store } from '../stores/auth'
 import { nav, navGroups } from '../config/portal'
-import { homeSections } from '../data/homeSections'
+import { homeSections, teacherGrowthTitle } from '../data/homeSections'
 import { platform } from '../stores/platform'
 import huichuangLogo from '../../img/brand/huichuang-logo.webp'
 import followQr from '../../img/brand/follow-qr.png'
@@ -48,7 +48,7 @@ onUnmounted(() => document.removeEventListener('click', dismissMenus))
 const pageTitle = computed(
   () =>
     (page.value === '/teacher-growth'
-      ? '教室成长中心'
+      ? teacherGrowthTitle
       : platform.pages.find((item) => item.path === page.value)?.title) ||
     String(route.name || '页面')
       .split('-')

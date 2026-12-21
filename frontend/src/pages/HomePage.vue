@@ -23,7 +23,7 @@ const visibleSections = computed(() =>
       const configuredIndex = platform.sections.findIndex((item) => item.key === section.id)
       return {
         ...section,
-        title: section.id === 'teachers' ? '教室成长中心' : config?.title || section.title,
+        title: section.id === 'teachers' ? section.title : config?.title || section.title,
         description:
           config?.description ??
           (section.id === 'courses'
