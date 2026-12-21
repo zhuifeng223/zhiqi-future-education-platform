@@ -1,6 +1,9 @@
+.site-shell {
+  --home-unit: min(0.64px, calc((100vw - (2 * var(--portal-gutter))) / 1660));
+  --portal-section-title-size: clamp(24px, calc(40 * var(--home-unit)), 30px);
+}
 .site-shell.home-layout {
   --home-width: var(--portal-width);
-  --home-unit: min(0.64px, calc((100vw - (2 * var(--portal-gutter))) / 1660));
   background: #fff;
   font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
 }

@@ -199,7 +199,7 @@ const slides = computed(() => [
   flex-wrap: wrap;
 }
 .feed-header nav a {
-  font-size: clamp(18px, 1.8vw, 26px);
+  font-size: var(--portal-section-title-size);
   color: #172337;
   text-decoration: none;
   padding-block: 10px 15px;
@@ -336,6 +336,9 @@ const slides = computed(() => [
   }
   .feed-header nav {
     gap: 22px;
+  }
+  .feed-header nav a {
+    font-size: 18px;
   }
   .stories {
     margin: 0;
