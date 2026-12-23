@@ -2,7 +2,7 @@ package com.zhiqi.platform.sms;
 
 import static com.zhiqi.platform.common.ApiException.check;
 
-import com.aliyun.dysmsapi20170525.Clien
+import com.aliyun.dysmsapi20170525.Client;
 import com.aliyun.dysmsapi20170525.models.SendSmsRequest;
 import com.aliyun.tea.TeaException;
 import com.aliyun.teaopenapi.models.Config;
